@@ -1,4 +1,34 @@
-<h3 align="center">Realtime Green Renewable Energy Traffic Light</h3>
+# GreenFlow 🚦
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+Prototype **lampu lalu lintas adaptif** yang menggabungkan computer vision, perangkat ESP32, dan logika pengaturan fase lampu.
+
+## Isi repository
+
+- `Final Code/app.py` — server/prototipe utama.
+- `Final Code/inference.py` — inferensi model visi komputer.
+- `Final Code/traffic_logic.py` — logika status dan fase lampu.
+- `Final Code/ESP32-CAM.ino` — firmware kamera.
+- `Final Code/ESP32C6.ino` — firmware kontroler lampu.
+- `Hardware & Software/model.json` — metadata model/perangkat.
+
+## Alur sistem
+
+```text
+Kamera ESP32 ──► server + model deteksi ──► logika traffic ──► ESP32 lampu
+``` 
+
+## Menjalankan
+
+```bash
+git clone https://github.com/gathanega/GreenFlow.git
+cd GreenFlow/Final Code
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Detail deployment ada di `Final Code/DEPLOY_VPS.md`.
+
+> **Keselamatan:** prototype/riset ini bukan perangkat pengendali lalu lintas tersertifikasi. Jangan sambungkan ke lampu lalu lintas publik tanpa validasi fail-safe, izin, dan pengawasan teknis.
